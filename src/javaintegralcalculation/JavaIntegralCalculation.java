@@ -1,22 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package javaintegralcalculation;
 
-/**
- *
- * @author Myata
- */
-public class JavaIntegralCalculation extends javax.swing.JFrame {
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
 
-    /**
-     * Creates new form JavaIntegralCalculation
-     */
+public class JavaIntegralCalculation extends javax.swing.JFrame {
+    
+    ArrayList<RecIntegral> arrInteg = new ArrayList<>();
+    
     public JavaIntegralCalculation() {
         initComponents();
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -39,6 +34,8 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
         jButtonCalculate = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jButtonClear = new javax.swing.JButton();
+        jButtonFill = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -104,14 +101,29 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
         jButtonAdd.setBackground(new java.awt.Color(153, 255, 153));
         jButtonAdd.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jButtonAdd.setText("Add item");
+        jButtonAdd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonAddActionPerformed(evt);
+            }
+        });
 
         jButtonDelete.setBackground(new java.awt.Color(153, 255, 153));
         jButtonDelete.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jButtonDelete.setText("Delete item");
+        jButtonDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonDeleteActionPerformed(evt);
+            }
+        });
 
         jButtonCalculate.setBackground(new java.awt.Color(153, 255, 153));
         jButtonCalculate.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jButtonCalculate.setText("Calculate");
+        jButtonCalculate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonCalculateActionPerformed(evt);
+            }
+        });
 
         jTable1.setBackground(new java.awt.Color(0, 204, 204));
         jTable1.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
@@ -135,6 +147,22 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
         jTable1.setGridColor(new java.awt.Color(153, 255, 255));
         jScrollPane1.setViewportView(jTable1);
 
+        jButtonClear.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jButtonClear.setText("Clear table");
+        jButtonClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonClearActionPerformed(evt);
+            }
+        });
+
+        jButtonFill.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jButtonFill.setText("Fill from collection");
+        jButtonFill.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonFillActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -149,8 +177,14 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
                 .addGap(36, 36, 36))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 513, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(106, 106, 106)
+                .addComponent(jButtonClear)
+                .addGap(98, 98, 98)
+                .addComponent(jButtonFill)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -160,9 +194,13 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
                     .addComponent(jButtonAdd)
                     .addComponent(jButtonDelete)
                     .addComponent(jButtonCalculate))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 162, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonClear)
+                    .addComponent(jButtonFill))
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -177,11 +215,114 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(4, 4, 4))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButtonAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonAddActionPerformed
+
+        double upperLim;
+        double lowLim;
+        double step;
+
+        try{
+            lowLim = Double.parseDouble(jTextFieldLowerLimit.getText());
+            upperLim = Double.parseDouble(jTextFieldUpperLimit.getText());
+            step = Double.parseDouble(jTextFieldStep.getText());
+
+            RecIntegral rec = new RecIntegral(lowLim, upperLim, step);
+            arrInteg.add(rec);
+
+            DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+            tModel.addRow(new Object[] {rec.getLowLim(), rec.getUpperLim(), rec.getStep()});
+        
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this,
+            "Enter the correct numbers (the decimal separator is a dot)",
+            "Input error", JOptionPane.ERROR_MESSAGE);
+        } finally { 
+            jTextFieldLowerLimit.setText("");
+            jTextFieldUpperLimit.setText("");
+            jTextFieldStep.setText("");
+        }
+    }//GEN-LAST:event_jButtonAddActionPerformed
+
+    private void jButtonDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDeleteActionPerformed
+
+        DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+        
+        int rowNum = jTable1.getSelectedRow();
+        
+        if (rowNum == -1){
+            JOptionPane.showMessageDialog(null, "You need to select a row");
+        }else{
+            tModel.removeRow(rowNum);
+            arrInteg.remove(rowNum);
+        }
+    }//GEN-LAST:event_jButtonDeleteActionPerformed
+
+    private void jButtonCalculateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCalculateActionPerformed
+ 
+        int rowNum = jTable1.getSelectedRow();
+        
+        if (rowNum == -1){
+            JOptionPane.showMessageDialog(null, "You need to select a row");
+        }else{
+            DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+            
+            double upperLim;
+            double lowLim;
+            double step;
+            double result;
+            
+            try{
+                lowLim = Double.parseDouble(tModel.getValueAt(rowNum, 0).toString());
+                upperLim = Double.parseDouble(tModel.getValueAt(rowNum, 1).toString());
+                step = Double.parseDouble(tModel.getValueAt(rowNum, 2).toString());
+
+                RecIntegral rec = new RecIntegral(lowLim, upperLim, step);
+                //calculation
+                result = rec.CalcIntegral(rec.getLowLim(), rec.getUpperLim(), rec.getStep());                 
+
+                rec.setResult(result);
+
+                tModel.setValueAt(rec.getResult(), rowNum, 3);
+                arrInteg.set(rowNum, rec);
+            }catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this,
+                "Enter the correct numbers (the decimal separator is a dot)",
+                "Input error", JOptionPane.ERROR_MESSAGE);
+            }catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(this,
+                e.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+            };
+        }
+    }//GEN-LAST:event_jButtonCalculateActionPerformed
+
+    private void jButtonClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonClearActionPerformed
+        // TODO add your handling code here:
+        DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+        tModel.setNumRows(0);
+    }//GEN-LAST:event_jButtonClearActionPerformed
+
+    private void jButtonFillActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFillActionPerformed
+        // TODO add your handling code here:
+        DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+        tModel.setNumRows(0);
+        
+        for(RecIntegral item: arrInteg){
+            tModel.addRow(new Object[]{
+                item.getLowLim(), 
+                item.getUpperLim(), 
+                item.getStep(), 
+                item.getResult()
+            });
+        };
+    }//GEN-LAST:event_jButtonFillActionPerformed
 
     /**
      * @param args the command line arguments
@@ -221,7 +362,9 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonAdd;
     private javax.swing.JButton jButtonCalculate;
+    private javax.swing.JButton jButtonClear;
     private javax.swing.JButton jButtonDelete;
+    private javax.swing.JButton jButtonFill;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
