@@ -243,6 +243,10 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this,
             "Enter the correct numbers (the decimal separator is a dot)",
             "Input error", JOptionPane.ERROR_MESSAGE);
+        } catch (InvalidRangeException exe){
+            JOptionPane.showMessageDialog(this,
+            exe.getMessage() + "Your data: " +  exe.getErrVal(),
+            "Input error", JOptionPane.WARNING_MESSAGE);
         } finally { 
             jTextFieldLowerLimit.setText("");
             jTextFieldUpperLimit.setText("");
@@ -299,6 +303,10 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this,
                 e.getMessage(),
                 "Error", JOptionPane.ERROR_MESSAGE);
+            } catch (InvalidRangeException exe){
+                JOptionPane.showMessageDialog(this,
+                exe.getMessage() + "Your data: " +  exe.getErrVal(),
+                "Input error", JOptionPane.WARNING_MESSAGE);
             };
         }
     }//GEN-LAST:event_jButtonCalculateActionPerformed

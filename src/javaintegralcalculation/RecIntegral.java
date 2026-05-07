@@ -10,14 +10,24 @@ public class RecIntegral {
     private double step;
     private double result;
     
-    public RecIntegral(double lowLim, double upperLim, double step){
+    public RecIntegral(double lowLim, double upperLim, double step) throws InvalidRangeException{
+        
+        validateRange(lowLim);
+        validateRange(upperLim);
+        validateRange(step);
+        
         this.lowLim = lowLim;
         this.upperLim = upperLim;
         this.step = step;
         this.result = 0.0;
     }
     
-    public RecIntegral(double lowLim, double upperLim, double step, double result){
+    public RecIntegral(double lowLim, double upperLim, double step, double result) throws InvalidRangeException{
+        
+        validateRange(lowLim);
+        validateRange(upperLim);
+        validateRange(step);
+        
         this.lowLim = lowLim;
         this.upperLim = upperLim;
         this.step = step;
@@ -55,5 +65,14 @@ public class RecIntegral {
         }while((start) < upLim);
           
         return sumS;   
+    }
+    
+        private void validateRange(double value) throws InvalidRangeException {
+        if (value < MIN_VALUE || value > MAX_VALUE) {
+            throw new InvalidRangeException(
+                "The data value must be in the range from " + 
+                MIN_VALUE + " to " + MAX_VALUE + "\n", value
+            );
+        }
     }
 }
