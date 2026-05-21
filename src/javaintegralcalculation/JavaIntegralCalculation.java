@@ -1,8 +1,15 @@
 package javaintegralcalculation;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
+import javax.swing.JFileChooser;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 public class JavaIntegralCalculation extends javax.swing.JFrame {
     
@@ -36,6 +43,11 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
         jTable1 = new javax.swing.JTable();
         jButtonClear = new javax.swing.JButton();
         jButtonFill = new javax.swing.JButton();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItemSaveText = new javax.swing.JMenuItem();
+        jMenuItemLoadText = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -203,6 +215,31 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jMenu1.setText("File");
+
+        jMenuItemSaveText.setText("Save the text");
+        jMenuItemSaveText.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItemSaveTextActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMenuItemSaveText);
+
+        jMenuItemLoadText.setText("Load the text");
+        jMenuItemLoadText.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItemLoadTextActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMenuItemLoadText);
+
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edit");
+        jMenuBar1.add(jMenu2);
+
+        setJMenuBar(jMenuBar1);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -332,6 +369,77 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
         };
     }//GEN-LAST:event_jButtonFillActionPerformed
 
+    private void jMenuItemSaveTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemSaveTextActionPerformed
+        JFileChooser f = new JFileChooser();
+        FileNameExtensionFilter filter = 
+                new FileNameExtensionFilter("Text file (*.txt)", "txt");
+        f.setFileFilter(filter);
+        f.showSaveDialog(null);
+        
+        File file = f.getSelectedFile();
+        
+        if(!file.getPath().endsWith(".txt"))
+        {
+            file = new File(file.getPath()+ ".txt");
+        }
+        
+        try(FileWriter writer = new FileWriter(file, false))
+        {
+            for(RecIntegral o : arrInteg)
+            {
+                writer.write(o.getLowLim() + " " +
+                            o.getUpperLim() + " " +
+                            o.getStep() + " " +
+                            o.getResult() + "\n");
+                }
+            writer.flush();
+            writer.close();
+        } catch(IOException ex){
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }//GEN-LAST:event_jMenuItemSaveTextActionPerformed
+
+    private void jMenuItemLoadTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemLoadTextActionPerformed
+        JFileChooser f = new JFileChooser();
+        FileNameExtensionFilter filter = 
+                new FileNameExtensionFilter("Text file (*.txt)", "txt");
+        f.setFileFilter(filter);
+        f.showOpenDialog(null);
+        
+        File file = f.getSelectedFile();
+        
+        try(BufferedReader reader = new BufferedReader(new FileReader(file))) {     //построчное чтение
+            arrInteg.clear();
+            String temp = "";
+            while((temp = reader.readLine())!= null){
+                String[] part = temp.split(" ");
+                arrInteg.add(new RecIntegral(
+                    Double.parseDouble(part[0]),
+                    Double.parseDouble(part[1]),
+                    Double.parseDouble(part[2]),
+                    Double.parseDouble(part[3])
+                ));
+            };
+            reader.close();
+            
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            model.setRowCount(0);
+            arrInteg.forEach((RecIntegral obj)->{
+                model.addRow(new Object[]{obj.getLowLim(),
+                    obj.getUpperLim(),
+                    obj.getStep(), 
+                    obj.getResult()
+                });
+            });
+        }
+        catch(IOException ex){
+            JOptionPane.showMessageDialog(null, ex);        }
+        catch(InvalidRangeException exe){
+                JOptionPane.showMessageDialog(this,
+                exe.getMessage() + "Your data: " +  exe.getErrVal(),
+                "Input error", JOptionPane.WARNING_MESSAGE);    }
+    }//GEN-LAST:event_jMenuItemLoadTextActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -376,6 +484,11 @@ public class JavaIntegralCalculation extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItemLoadText;
+    private javax.swing.JMenuItem jMenuItemSaveText;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
